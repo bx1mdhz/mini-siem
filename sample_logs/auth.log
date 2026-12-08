@@ -1,0 +1,33 @@
+Dec  8 08:15:00 shop-server sshd[4582]: Accepted password for kadim from 192.168.1.10 port 47623 ssh2
+Dec  8 08:44:00 shop-server sshd[7912]: Accepted password for support from 192.168.1.10 port 41041 ssh2
+Dec  8 08:52:00 shop-server sshd[7224]: Accepted password for kadim from 192.168.1.10 port 43169 ssh2
+Dec  8 08:57:00 shop-server sshd[5506]: Accepted password for kadim from 192.168.1.10 port 48024 ssh2
+Dec  8 09:21:00 shop-server sshd[7924]: Accepted password for support from 192.168.1.10 port 51149 ssh2
+Dec  8 09:41:00 shop-server sshd[9928]: Accepted password for support from 192.168.1.10 port 53746 ssh2
+Dec  8 09:52:00 shop-server sshd[5557]: Accepted password for mohamed from 192.168.1.10 port 40212 ssh2
+Dec  8 09:54:00 shop-server sshd[2679]: Accepted password for kadim from 192.168.1.10 port 57870 ssh2
+Dec  8 10:15:02 shop-server sshd[5803]: Failed password for admin from 203.0.113.45 port 51850 ssh2
+Dec  8 10:16:08 shop-server sshd[4150]: Failed password for invalid user root from 203.0.113.45 port 42279 ssh2
+Dec  8 10:16:41 shop-server sshd[4733]: Failed password for test from 203.0.113.45 port 49482 ssh2
+Dec  8 10:17:32 shop-server sshd[4814]: Failed password for invalid user oracle from 203.0.113.45 port 43309 ssh2
+Dec  8 10:18:00 shop-server CRON[2041]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec  8 10:18:32 shop-server sshd[5554]: Failed password for postgres from 203.0.113.45 port 54857 ssh2
+Dec  8 10:19:30 shop-server sshd[6977]: Failed password for invalid user admin from 203.0.113.45 port 45329 ssh2
+Dec  8 10:20:11 shop-server sshd[6820]: Failed password for root from 203.0.113.45 port 46865 ssh2
+Dec  8 10:22:00 shop-server sshd[4527]: Accepted password for kadim from 192.168.1.10 port 51029 ssh2
+Dec  8 11:03:00 shop-server sshd[5333]: Accepted password for mohamed from 192.168.1.10 port 41423 ssh2
+Dec  8 11:14:00 shop-server CRON[2041]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec  8 11:40:00 shop-server sshd[5374]: Failed password for admin from 198.51.100.23 port 42339 ssh2
+Dec  8 11:41:30 shop-server sshd[3803]: Failed password for admin from 198.51.100.23 port 57502 ssh2
+Dec  8 11:43:00 shop-server sshd[5010]: Failed password for admin from 198.51.100.23 port 45354 ssh2
+Dec  8 11:55:00 shop-server sshd[3045]: Accepted password for support from 192.168.1.10 port 52403 ssh2
+Dec  8 11:56:00 shop-server CRON[2041]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec  8 12:05:00 shop-server sshd[4321]: Failed password for kadim from 192.168.1.10 port 51234 ssh2
+Dec  8 12:18:00 shop-server sshd[1434]: Accepted password for support from 192.168.1.10 port 58390 ssh2
+Dec  8 12:45:00 shop-server CRON[2041]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec  8 13:10:00 shop-server useradd[8812]: new user: name=backup_admin, UID=1001, GID=1001, home=/home/backup_admin, shell=/bin/bash
+Dec  8 13:10:00 shop-server usermod[8819]: add 'backup_admin' to group 'sudo'
+Dec  8 13:27:00 shop-server CRON[2041]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec  8 13:32:00 shop-server kernel: usb 1-2: New USB device found, idVendor=0951, idProduct=1666, Product: DataTraveler 3.0
+Dec  8 13:32:00 shop-server kernel: usb-storage 1-2:1.0: USB Mass Storage device detected
+Dec  8 13:52:00 shop-server CRON[2041]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)

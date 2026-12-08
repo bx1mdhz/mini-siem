@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mini SIEM — Log Analyzer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+<h1>Mini SIEM <small>Log Analyzer v1</small></h1>
+
+<div class="warning">
+⚠️ <strong>Legal warning:</strong> only analyze logs from systems <strong>you own</strong>
+or have <strong>written permission</strong> to monitor. This tool detects suspicious
+patterns in logs — it contains no exploit code and no attack features.
+</div>
+
+{% if message %}<div class="message">{{ message }}</div>{% endif %}
+
+<div class="card">
+  <h2>Overview</h2>
+  <div class="row">
+    <div><span class="stat">{{ stats.total }}</span><br><span class="sub">total alerts</span></div>
+    <div><span class="stat">{{ stats.open }}</span><br><span class="sub">open</span></div>
+    <div><span class="stat">{{ stats.by_severity.get('HIGH', 0) }}</span><br><span class="sub">HIGH severity</span></div>
+  </div>
+  <form action="{{ url_for('ingest_samples') }}" method="post" style="display:inline">
+    <button type="submit">Generate demo logs + ingest</button>
+  </form>
+  <a class="btn" href="{{ url_for('report') }}">Download Markdown report</a>
+</div>
+
+<div class="card">
+  <h2>Paste log lines to analyze</h2>
+  <form action="{{ url_for('ingest_text') }}" method="post">
+    <textarea name="log_text" rows="6" placeholder="Dec  8 03:12:45 server sshd[1234]: Failed password for admin from 203.0.113.45 port 22 ssh2"></textarea>
+    <button type="submit">Analyze pasted log</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Alerts ({{ alerts|length }})</h2>
+  <form method="get" action="{{ url_for('index') }}">
+    <div class="row">
+      <select name="severity" style="width:auto">
+        <option value="">All severities</option>
+        {% for s in ['HIGH','MEDIUM','LOW'] %}
+        <option value="{{ s }}" {% if severity==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <select name="type" style="width:auto">
+        <option value="">All types</option>
+        {% for t in ['failed_login','brute_force','new_admin','usb_device'] %}
+        <option value="{{ t }}" {% if alert_type==t %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+      <select name="status" style="width:auto">
+        <option value="">All statuses</option>
+        {% for s in ['open','investigating','resolved','false_positive'] %}
+        <option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Filter</button>
+    </div>
+  </form>
+  {% if alerts %}
+  <table>
+    <tr><th>Severity</th><th>Type</th><th>Title</th><th>Count</th><th>First seen</th><th>Status</th></tr>
+    {% for a in alerts %}
+    <tr>
+      <td class="sev-{{ a.severity }}">{{ a.severity }}</td>
+      <td>{{ a.type }}</td>
+      <td><a href="{{ url_for('alert_detail', alert_id=a.id) }}">{{ a.title }}</a></td>
+      <td>{{ a.count }}</td>
+      <td>{{ a.first_seen }}</td>
+      <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="sub">No alerts yet — click “Generate demo logs + ingest” to see the demo.</p>
+  {% endif %}
+</div>
+
+<div class="signature">
+  <img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed">
+  <p>BY: KADIM Mohamed</p>
+</div>
+</main>
+</body>
+</html>

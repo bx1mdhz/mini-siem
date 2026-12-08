@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alert #{{ alert.id }} — Mini SIEM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+<h1>Alert #{{ alert.id }} <small>{{ alert.type }}</small></h1>
+<p><a href="{{ url_for('index') }}">← Back to alerts</a></p>
+
+<div class="card">
+  <p><strong>Severity:</strong> <span class="sev-{{ alert.severity }}">{{ alert.severity }}</span></p>
+  <p><strong>Title:</strong> {{ alert.title }}</p>
+  <p><strong>Detail:</strong> {{ alert.detail }}</p>
+  <p><strong>Source:</strong> {{ alert.source }}
+     {% if alert.ip %} | <strong>IP:</strong> {{ alert.ip }}{% endif %}
+     {% if alert.user %} | <strong>User:</strong> {{ alert.user }}{% endif %}</p>
+  <p><strong>First seen:</strong> {{ alert.first_seen }}<br>
+     <strong>Last seen:</strong> {{ alert.last_seen }}<br>
+     <strong>Count:</strong> {{ alert.count }}</p>
+  <p><strong>Status:</strong> {{ alert.status }}</p>
+</div>
+
+<div class="card">
+  <h2>Recommended action</h2>
+  <p>{{ alert.recommended_action }}</p>
+  <form action="{{ url_for('alert_status', alert_id=alert.id) }}" method="post">
+    <div class="row">
+      <select name="status" style="width:auto">
+        {% for s in ['open','investigating','resolved','false_positive'] %}
+        <option value="{{ s }}" {% if alert.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Update status</button>
+    </div>
+  </form>
+</div>
+
+<div class="signature">
+  <img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed">
+  <p>BY: KADIM Mohamed</p>
+</div>
+</main>
+</body>
+</html>
